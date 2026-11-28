@@ -1,0 +1,108 @@
+/* DealSift filters: sticky bar with search, selects, category chips, status line. */
+
+.filters {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.filters-inner {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 10px 16px 8px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 10px 16px 0;
+}
+
+.filter-row input[type="search"] {
+  flex: 1 1 260px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #cfd4dc;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+.filter-row select {
+  height: 38px;
+  padding: 0 8px;
+  border: 1px solid #cfd4dc;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+  max-width: 170px;
+}
+
+.chip-row {
+  display: flex;
+  gap: 6px;
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 8px 16px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chip-row::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid #cfd4dc;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chip:hover { border-color: var(--ink); }
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.status-line {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 6px 16px 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.status-line strong { color: var(--ink); }
+
+body.detail-view .filters { display: none; }
+
+@media (max-width: 640px) {
+  .filter-row {
+    flex-wrap: wrap;
+    padding: 10px 12px 0;
+  }
+  .filter-row input[type="search"] { flex: 1 1 100%; }
+  .filter-row select {
+    flex: 1 1 30%;
+    min-width: 0;
+    max-width: none;
+    font-size: 13px;
+  }
+  .chip-row { padding: 8px 12px 0; }
+  .status-line { padding: 6px 12px 8px; }
+}
